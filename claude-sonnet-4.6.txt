@@ -1,0 +1,416 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `d216e04b-fe37-449f-ac3b-2125b045332a`  
+> - **Started:** 4/22/2026, 5:30:15 AM  
+> - **Duration:** 45s  
+> - **Exported:** 4/22/2026, 5:31:01 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_c298e466.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_c298e466.txt.**
+
+/tmp/prompt_c298e466.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo  (read & edit files here)
+8. - Docker container: bugbash-b80ca188  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Markdown tables have broken center alignment after upgrade
+12. 
+13. Hi, I just upgraded prettytable to the latest version and my Markdown table generation pipeline is producing incorrect output.
+14. 
+15. I use prettytable to generate Markdown-formatted tables for our internal documentation system. The tables used to render fine, but after upgrading, columns that should be center-aligned are now showing up as left-aligned when viewed in our Markdown renderer (GitHub wiki, Notion, etc.).
+16. 
+17. Basically what happens is the divider row under the header — the one with the dashes and colons that tells Markdown how to align columns — seems to be missing the colon on the right side for centered columns. So instead of the column being recognized as centered, it gets interpreted as left-aligned by whatever Markdown viewer I use.
+18. 
+19. I have about 30 auto-generated report tables and ALL of them are affected because we use center alignment (which I think is the default?). The data renders fine, it's just the alignment that's wrong. Everything shifts to the left.
+20. 
+21. I also noticed this seems to happen when I set a custom alignment indicator character on regular (non-Markdown) tables too. The indicator only shows up on one side of the horizontal divider lines instead of both sides like it used to.
+22. 
+23. I'm running Python 3.12 on Ubuntu 22.04. Not sure if this is a platform issue or maybe something changed with a dependency? I also updated wcwidth around the same time so maybe that's related?
+24. 
+25. This is kind of a big deal for us because the generated docs go directly to stakeholders and they look sloppy with everything left-aligned. Would appreciate a fix or a workaround. Thanks!
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-b80ca188 bash -c "cd /repo && pip install -e ."
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-b80ca188 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-b80ca188 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src.**
+
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src
+
+```
+prettytable
+```
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable.**
+
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable
+
+<details>
+<summary>6 lines</summary>
+
+```
+__init__.py
+__main__.py
+_version.py
+colortable.py
+prettytable.py
+py.typed
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py**
+
+"MARKDOWN|align_char|hrule|horizontal" (/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>6 matches</summary>
+
+```
+Output too large to read at once (24.6 KB). Saved to: /tmp/copilot-tool-output-1776835831068-8pkz6h.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:65:    MARKDOWN = 13
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:81:_DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:146
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py**
+
+"_stringify_hrule|align_char|hrule_char" (/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>32 matches</summary>
+
+```
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:160:    horizontal_align_char: str
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:224:    _horizontal_align_char: str | None
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:282:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:342:            "horizontal_align_char",
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:461:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:618:            "horizontal_align_char",
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1425:    def horizontal_align_char(self) -> str:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1430:        horizontal_align_char - single character string used to indicate alignment"""
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1431:        return self._horizontal_align_char or self.junction_char
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1433:    @horizontal_align_char.setter
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1434:    def horizontal_align_char(self, val: str) -> None:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1436:        self._validate_option("horizontal_align_char", val)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1437:        self._horizontal_align_char = val
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1738:        self._horizontal_align_char = ":"
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1750:        self._horizontal_align_char = None
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:1763:        self._horizontal_align_char = None
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2022:        saved_horizontal_align_char = self._horizontal_align_char
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2039:            self._horizontal_align_char = saved_horizontal_align_char
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2254:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2295:        self._hrule = self._stringify_hrule(options)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2312:            lines.append(self._stringify_hrule(options, where="top_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2326:                lines.append(self._stringify_hrule(options))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2332:                    self._stringify_hrule(options, where="bottom_"),
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2338:            lines.append(self._stringify_hrule(options, where="bottom_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2351:    def _stringify_hrule(
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2372:            if self._horizontal_align_char:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2374:                    line = " " + self._horizontal_align_char + line[2:]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2376:                    line = line[:-2] + self._horizontal_align_char + " "
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2397:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2400:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2421:                bits.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py:2489:                bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py (lines 2351-2420)
+
+<details>
+<summary>70 lines</summary>
+
+```
+2351.     def _stringify_hrule(
+2352.         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+2353.     ) -> str:
+2354.         if not options["border"] and not options["preserve_internal_border"]:
+2355.             return ""
+2356.         lpad, rpad = self._get_padding_widths(options)
+2357.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2358.             bits = [options[f"{where}left_junction_char"]]  # type: ignore[literal-required]
+2359.         else:
+2360.             bits = [options["horizontal_char"]]
+2361.         # For tables with no data or fieldnames
+2362.         if not self._field_names:
+2363.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2364.             return "".join(bits)
+2365.         for field, width in zip(self._field_names, self._widths):
+2366.             if options["fields"] and field not in options["fields"]:
+2367.                 continue
+2368. 
+2369.             line = (width + lpad + rpad) * options["horizontal_char"]
+2370. 
+2371.             # If necessary, add column alignment characters (e.g. ":" for Markdown)
+2372.             if self._horizontal_align_char:
+2373.                 if self._align[field] in ("l", "c"):
+2374.                     line = " " + self._horizontal_align_char + line[2:]
+2375.                 elif self._align[field] in ("c", "r"):
+2376.                     line = line[:-2] + self._horizontal_align_char + " "
+2377. 
+2378.             bits.append(line)
+2379.             if options["vrules"] == VRuleStyle.ALL:
+2380.                 bits.append(options[f"{where}junction_char"])  # type: ignore[literal-required]
+2381.             else:
+2382.                 bits.append(options["horizontal_char"])
+2383.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2384.             bits.pop()
+2385.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2386. 
+2387.         if options["preserve_internal_border"] and not options["border"]:
+2388.             bits = bits[1:-1]
+2389. 
+2390.         return "".join(bits)
+2391. 
+2392.     def _stringify_title(self, title: str, options: OptionsType) -> str:
+2393.         lines: list[str] = []
+2394.         if options["border"]:
+2395.             if options["vrules"] == VRuleStyle.ALL:
+2396.                 options["vrules"] = VRuleStyle.FRAME
+2397.                 lines.append(self._stringify_hrule(options, "top_"))
+2398.                 options["vrules"] = VRuleStyle.ALL
+2399.             elif options["vrules"] == VRuleStyle.FRAME:
+2400.                 lines.append(self._stringify_hrule(options, "top_"))
+2401.         endpoint = (
+2402.             options["vertical_char"]
+2403.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME)
+2404.             and options["border"]
+2405.             else " "
+2406.         )
+2407.         lpad, rpad = self._get_padding_widths(options)
+2408.         sum_widths = sum([n + lpad + rpad + 1 for n in self._widths])
+2409.         for title_line in title.split("\n"):
+2410.             padded = " " * lpad + title_line + " " * rpad
+2411.             lines.append(
+2412.                 endpoint + self._justify(padded, sum_widths - 1, "c") + endpoint
+2413.             )
+2414.         return "\n".join(lines)
+2415. 
+2416.     def _stringify_header(self, options: OptionsType) -> str:
+2417.         bits: list[str] = []
+2418.         lpad, rpad = self._get_padding_widths(options)
+2419.         if options["border"]:
+2420.             if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### 💬 Copilot
+
+I see the bug! In `_stringify_hrule`, lines 2373-2376:
+
+```python
+if self._align[field] in ("l", "c"):
+    line = " " + self._horizontal_align_char + line[2:]
+elif self._align[field] in ("c", "r"):
+    line = line[:-2] + self._horizontal_align_char + " "
+```
+
+The logic is wrong. For center alignment (`"c"`), both conditions in the `if` and `elif` should trigger (left colon AND right colon). But the `elif` won't execute when the `if` already matched, so center-aligned columns only get the left colon, not the right one.
+
+The fix should separate the left-colon and right-colon logic:
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py
+
+```
+File /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo/src/prettytable/prettytable.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `bash`
+
+**Run tests to validate the fix**
+
+$ docker exec bugbash-b80ca188 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs 2>&1"
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter PASSED
+tests/test_style.py::TestStyle::test_style[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_align[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] PASSED
+
+============================== 4 passed in 0.07s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### 💬 Copilot
+
+All 4 tests pass. The fix was a one-character change: `elif` → `if` on line 2375.
+
+**Root cause**: For center-aligned columns, the code used `elif`, so only the first condition (left colon) triggered — the right colon was never added. Changing to a second `if` ensures both colons are placed for center alignment (`:---:`) while left (`:-`) and right (`---:`) alignment still work correctly.
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_claude-sonnet-4.6_ejm9nvrt/repo && git diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index b2b840e..b0a6f0b 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2372,7 +2372,7 @@ class PrettyTable:
+             if self._horizontal_align_char:
+                 if self._align[field] in ("l", "c"):
+                     line = " " + self._horizontal_align_char + line[2:]
+-                elif self._align[field] in ("c", "r"):
++                if self._align[field] in ("c", "r"):
+                     line = line[:-2] + self._horizontal_align_char + " "
+ 
+             bits.append(line)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+**Fix**: Changed `elif` to `if` so center-aligned columns (`"c"`) correctly add the alignment character on **both** sides of the divider (`:---:` instead of just `:---`).
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
