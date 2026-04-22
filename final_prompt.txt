@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_goldeneye_103_xnr7/repo  (read & edit files here)
+- Docker container: bugbash-09ce2793  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Markdown tables have broken center alignment after upgrade
+
+Hi, I just upgraded prettytable to the latest version and my Markdown table generation pipeline is producing incorrect output.
+
+I use prettytable to generate Markdown-formatted tables for our internal documentation system. The tables used to render fine, but after upgrading, columns that should be center-aligned are now showing up as left-aligned when viewed in our Markdown renderer (GitHub wiki, Notion, etc.).
+
+Basically what happens is the divider row under the header — the one with the dashes and colons that tells Markdown how to align columns — seems to be missing the colon on the right side for centered columns. So instead of the column being recognized as centered, it gets interpreted as left-aligned by whatever Markdown viewer I use.
+
+I have about 30 auto-generated report tables and ALL of them are affected because we use center alignment (which I think is the default?). The data renders fine, it's just the alignment that's wrong. Everything shifts to the left.
+
+I also noticed this seems to happen when I set a custom alignment indicator character on regular (non-Markdown) tables too. The indicator only shows up on one side of the horizontal divider lines instead of both sides like it used to.
+
+I'm running Python 3.12 on Ubuntu 22.04. Not sure if this is a platform issue or maybe something changed with a dependency? I also updated wcwidth around the same time so maybe that's related?
+
+This is kind of a big deal for us because the generated docs go directly to stakeholders and they look sloppy with everything left-aligned. Would appreciate a fix or a workaround. Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-09ce2793 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_goldeneye_103_xnr7/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-09ce2793 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_goldeneye_103_xnr7/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_goldeneye_103_xnr7/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-09ce2793 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_goldeneye_103_xnr7/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
