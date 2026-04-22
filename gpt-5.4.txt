@@ -1,0 +1,1304 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `95ef9106-d1dd-42dc-ad75-2fea6424cd8d`  
+> - **Started:** 4/22/2026, 5:30:15 AM  
+> - **Duration:** 48s  
+> - **Exported:** 4/22/2026, 5:31:04 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_3638ada1.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_3638ada1.txt.**
+
+/tmp/prompt_3638ada1.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo  (read & edit files here)
+8. - Docker container: bugbash-d9066ac1  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Markdown tables have broken center alignment after upgrade
+12. 
+13. Hi, I just upgraded prettytable to the latest version and my Markdown table generation pipeline is producing incorrect output.
+14. 
+15. I use prettytable to generate Markdown-formatted tables for our internal documentation system. The tables used to render fine, but after upgrading, columns that should be center-aligned are now showing up as left-aligned when viewed in our Markdown renderer (GitHub wiki, Notion, etc.).
+16. 
+17. Basically what happens is the divider row under the header — the one with the dashes and colons that tells Markdown how to align columns — seems to be missing the colon on the right side for centered columns. So instead of the column being recognized as centered, it gets interpreted as left-aligned by whatever Markdown viewer I use.
+18. 
+19. I have about 30 auto-generated report tables and ALL of them are affected because we use center alignment (which I think is the default?). The data renders fine, it's just the alignment that's wrong. Everything shifts to the left.
+20. 
+21. I also noticed this seems to happen when I set a custom alignment indicator character on regular (non-Markdown) tables too. The indicator only shows up on one side of the horizontal divider lines instead of both sides like it used to.
+22. 
+23. I'm running Python 3.12 on Ubuntu 22.04. Not sure if this is a platform issue or maybe something changed with a dependency? I also updated wcwidth around the same time so maybe that's related?
+24. 
+25. This is kind of a big deal for us because the generated docs go directly to stakeholders and they look sloppy with everything left-aligned. Would appreciate a fix or a workaround. Thanks!
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-d9066ac1 bash -c "cd /repo && pip install -e ."
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-d9066ac1 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-d9066ac1 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue brief. I’m checking the formatting path and the current behavior in the container so I can patch the exact regression rather than guessing.
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "align_char|MARKDOWN|markdown|horizontal.*align|divider|header",
+  "path": "/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (36.5 KB). Saved to: /tmp/copilot-tool-output-1776835828269-25kjiu.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:33:            table.add_row(row, divider=True)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:45:            table.add_row(row, divider=True)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:114:        help="Ta
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `bash`
+
+**Run baseline targeted tests in container**
+
+$ docker exec bugbash-d9066ac1 bash -lc 'cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs'
+
+<details>
+<summary>38 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter FAILED
+
+=================================== FAILURES ===================================
+_________________ TestBasic.test_horizontal_align_char_setter __________________
+
+self = <test_prettytable.TestBasic object at 0x71ece64767a0>
+
+        def test_horizontal_align_char_setter(self) -> None:
+            table = PrettyTable()
+            table.horizontal_align_char = "!"
+            table.add_row([1, 2, 3])
+>           assert table.get_string() == """
+    + !-----! + !-----! + !-----! +
+    | Field 1 | Field 2 | Field 3 |
+    + !-----! + !-----! + !-----! +
+    |    1    |    2    |    3    |
+    + !-----! + !-----! + !-----! +
+    """.strip()
+E   AssertionError: assert '+ !-------+ ...--+ !-------+' == '+ !-----! + ...! + !-----! +'
+E     
+E     - + !-----! + !-----! + !-----! +
+E     ?         ^^        ^^        ^^
+E     + + !-------+ !-------+ !-------+
+E     ?         ^^        ^^        ^^
+E       | Field 1 | Field 2 | Field 3 |
+E     - + !-----! + !-----! + !-----! +...
+E     
+E     ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/test_prettytable.py:784: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.11s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__init__.py.**
+
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__init__.py (lines 1-400)
+
+<details>
+<summary>65 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. from typing import Any
+4. 
+5. from ._version import __version__
+6. from .prettytable import (  # noqa: F401
+7.     _DEPRECATED_ALL,
+8.     _DEPRECATED_DEFAULT,
+9.     _DEPRECATED_DOUBLE_BORDER,
+10.     _DEPRECATED_FRAME,
+11.     _DEPRECATED_HEADER,
+12.     _DEPRECATED_MARKDOWN,
+13.     _DEPRECATED_MSWORD_FRIENDLY,
+14.     _DEPRECATED_NONE,
+15.     _DEPRECATED_ORGMODE,
+16.     _DEPRECATED_PLAIN_COLUMNS,
+17.     _DEPRECATED_RANDOM,
+18.     _DEPRECATED_SINGLE_BORDER,
+19.     HRuleStyle,
+20.     PrettyTable,
+21.     RowType,
+22.     TableHandler,
+23.     TableStyle,
+24.     VRuleStyle,
+25.     _warn_deprecation,
+26.     from_csv,
+27.     from_db_cursor,
+28.     from_html,
+29.     from_html_one,
+30.     from_json,
+31.     from_mediawiki,
+32. )
+33. 
+34. __all__ = [
+35.     "ALL",
+36.     "DEFAULT",
+37.     "DOUBLE_BORDER",
+38.     "FRAME",
+39.     "HEADER",
+40.     "MARKDOWN",
+41.     "MSWORD_FRIENDLY",
+42.     "NONE",
+43.     "ORGMODE",
+44.     "PLAIN_COLUMNS",
+45.     "RANDOM",
+46.     "SINGLE_BORDER",
+47.     "HRuleStyle",
+48.     "PrettyTable",
+49.     "RowType",
+50.     "TableHandler",
+51.     "TableStyle",
+52.     "VRuleStyle",
+53.     "__version__",
+54.     "from_csv",
+55.     "from_db_cursor",
+56.     "from_html",
+57.     "from_html_one",
+58.     "from_json",
+59.     "from_mediawiki",
+60. ]
+61. 
+62. 
+63. def __getattr__(name: str) -> Any:
+64.     return _warn_deprecation(name, module_globals=globals())
+65.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### 💬 Copilot
+
+The failure lines up with the report: the horizontal alignment marker is only being emitted on the left edge of each segment. I’m narrowing this to the divider-row generation logic now.
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "horizontal_align_char|align_char|MARKDOWN|markdown|_stringify_hrule|hrule|divider",
+  "path": "/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "C": 3,
+  "head_limit": 250
+}
+```
+
+</details>
+
+<details>
+<summary>109 lines</summary>
+
+```
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:65:    MARKDOWN = 13
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:81:_DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:146:    hrules: HRuleStyle
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:160:    horizontal_align_char: str
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:214:    _hrules: HRuleStyle
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:224:    _horizontal_align_char: str | None
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:244:    _hrule: str
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:265:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:282:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:311:        self._dividers: list[bool] = []
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:330:            "hrules",
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:342:            "horizontal_align_char",
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:428:        self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:461:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:585:        elif option == "hrules":
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:586:            self._validate_hrules(option, val)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:618:            "horizontal_align_char",
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:739:    def _validate_hrules(self, name, val):
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:790:    def dividers(self) -> list[bool]:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:791:        return self._dividers[:]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1211:    def hrules(self) -> HRuleStyle:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1216:        hrules - horizontal rules style.  Allowed values: HRuleStyle"""
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1217:        return self._hrules
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1219:    @hrules.setter
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1220:    def hrules(self, val: HRuleStyle) -> None:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1221:        self._validate_option("hrules", val)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1222:        self._hrules = val
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1425:    def horizontal_align_char(self) -> str:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1430:        horizontal_align_char - single character string used to indicate alignment"""
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1431:        return self._horizontal_align_char or self.junction_char
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1433:    @horizontal_align_char.setter
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1434:    def horizontal_align_char(self, val: str) -> None:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1436:        self._validate_option("horizontal_align_char", val)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1437:        self._horizontal_align_char = val
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1710:        elif style == TableStyle.MARKDOWN:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1711:            self._set_markdown_style()
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1729:    def _set_markdown_style(self) -> None:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1732:        self._hrules = HRuleStyle.HEADER
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1738:        self._horizontal_align_char = ":"
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1743:        self._hrules = HRuleStyle.ALL
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1750:        self._horizontal_align_char = None
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1756:        self._hrules = HRuleStyle.FRAME
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1763:        self._horizontal_align_char = None
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1778:        self._hrules = HRuleStyle.NONE
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1823:        self._hrules = random.choice(list(HRuleStyle))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1836:    def add_rows(self, rows: Sequence[RowType], *, divider: bool = False) -> None:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1844:        divider - add row divider after the row block
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1850:            self.add_row(rows[-1], divider=divider)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1852:    def add_row(self, row: RowType, *, divider: bool = False) -> None:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1869:        self._dividers.append(divider)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1885:        del self._dividers[row_index]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1887:    def add_divider(self) -> None:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1888:        """Add a divider to the table"""
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1889:        if len(self._dividers) >= 1:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1890:            self._dividers[-1] = True
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1920:                    self._dividers.append(False)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1964:        self._dividers = []
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1971:        self._dividers = []
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2020:        saved_hrules = self._hrules
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2022:        saved_horizontal_align_char = self._horizontal_align_char
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2037:            self._hrules = saved_hrules
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2039:            self._horizontal_align_char = saved_horizontal_align_char
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2101:                if self._style == TableStyle.MARKDOWN:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2102:                    # Markdown needs at least one hyphen in the divider
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2198:    def _get_dividers(self, options: OptionsType) -> list[bool]:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2199:        """Return only those dividers that should be printed, based on slicing.
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2205:            dividers = self._dividers[options["start"] : options["end"]]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2207:            dividers = self._dividers
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2210:            dividers = [False for divider in dividers]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2212:        return dividers
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2241:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2254:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2288:        dividers = self._get_dividers(options)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2295:        self._hrule = self._stringify_hrule(options)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2300:            if self._style != TableStyle.MARKDOWN:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2308:        elif options["border"] and options["hrules"] in (
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2312:            lines.append(self._stringify_hrule(options, where="top_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2323:        for row, divider in zip(formatted_rows[:-1], dividers[:-1]):
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2324:            lines.append(self._stringify_row(row, options, self._hrule))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2325:            if divider:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2326:                lines.append(self._stringify_hrule(options))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2332:                    self._stringify_hrule(options, where="bottom_"),
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2337:        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2338:            lines.append(self._stringify_hrule(options, where="bottom_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2351:    def _stringify_hrule(
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2372:            if self._horizontal_align_char:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2374:                    line = " " + self._horizontal_align_char + line[2:]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2376:                    line = line[:-2] + self._horizontal_align_char + " "
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2397:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2400:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2420:            if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2421:                bits.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2481:            "hrules"
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2489:                bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2491:                bits.append(self._hrule)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2494:    def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2576:        if options["border"] and options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2578:            bits[row_height - 1].append(hrule)
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2707:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2812:                options["hrules"] == HRuleStyle.ALL
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2817:                options["hrules"] == HRuleStyle.FRAME
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2822:                options["hrules"] == HRuleStyle.FRAME
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2826:            elif options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2828:            elif options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2921:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:2999:        if options["border"] and options["hrules"] in [
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:3009:            "hrules"
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:3021:            if options["border"] and options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:3024:        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py (lines 1-420)
+
+<details>
+<summary>420 lines</summary>
+
+```
+1. # Copyright (c) 2009-2014, Luke Maurits <luke@maurits.id.au>
+2. # All rights reserved.
+3. # With contributions from:
+4. #  * Chris Clark
+5. #  * Klein Stephane
+6. #  * John Filleau
+7. #  * Vladimir Vrzić
+8. #
+9. # Redistribution and use in source and binary forms, with or without
+10. # modification, are permitted provided that the following conditions are met:
+11. #
+12. # * Redistributions of source code must retain the above copyright notice,
+13. #   this list of conditions and the following disclaimer.
+14. # * Redistributions in binary form must reproduce the above copyright notice,
+15. #   this list of conditions and the following disclaimer in the documentation
+16. #   and/or other materials provided with the distribution.
+17. # * The name of the author may not be used to endorse or promote products
+18. #   derived from this software without specific prior written permission.
+19. #
+20. # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+21. # AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+22. # IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+23. # ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+24. # LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+25. # CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+26. # SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+27. # INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+28. # CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+29. # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+30. # POSSIBILITY OF SUCH DAMAGE.
+31. 
+32. from __future__ import annotations
+33. 
+34. import io
+35. from enum import IntEnum
+36. from functools import lru_cache
+37. from typing import Any, Literal, TypedDict, cast
+38. 
+39. TYPE_CHECKING = False
+40. if TYPE_CHECKING:
+41.     from collections.abc import Callable, Mapping, Sequence
+42.     from typing import Final, TypeAlias
+43. 
+44.     from _typeshed import SupportsRichComparison
+45.     from typing_extensions import Self
+46. 
+47. 
+48. class HRuleStyle(IntEnum):
+49.     FRAME = 0
+50.     ALL = 1
+51.     NONE = 2
+52.     HEADER = 3
+53. 
+54. 
+55. class VRuleStyle(IntEnum):
+56.     FRAME = 0
+57.     ALL = 1
+58.     NONE = 2
+59. 
+60. 
+61. class TableStyle(IntEnum):
+62.     DEFAULT = 10
+63.     MSWORD_FRIENDLY = 11
+64.     PLAIN_COLUMNS = 12
+65.     MARKDOWN = 13
+66.     ORGMODE = 14
+67.     DOUBLE_BORDER = 15
+68.     SINGLE_BORDER = 16
+69.     RST = 17
+70.     RANDOM = 20
+71. 
+72. 
+73. # keep for backwards compatibility
+74. _DEPRECATED_FRAME: Final = 0
+75. _DEPRECATED_ALL: Final = 1
+76. _DEPRECATED_NONE: Final = 2
+77. _DEPRECATED_HEADER: Final = 3
+78. _DEPRECATED_DEFAULT: Final = TableStyle.DEFAULT
+79. _DEPRECATED_MSWORD_FRIENDLY: Final = TableStyle.MSWORD_FRIENDLY
+80. _DEPRECATED_PLAIN_COLUMNS: Final = TableStyle.PLAIN_COLUMNS
+81. _DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+82. _DEPRECATED_ORGMODE: Final = TableStyle.ORGMODE
+83. _DEPRECATED_DOUBLE_BORDER: Final = TableStyle.DOUBLE_BORDER
+84. _DEPRECATED_SINGLE_BORDER: Final = TableStyle.SINGLE_BORDER
+85. _DEPRECATED_RANDOM: Final = TableStyle.RANDOM
+86. # --------------------------------
+87. 
+88. BASE_ALIGN_VALUE: Final = "base_align_value"
+89. 
+90. RowType: TypeAlias = list[Any]
+91. AlignType: TypeAlias = Literal["l", "c", "r"]
+92. VAlignType: TypeAlias = Literal["t", "m", "b"]
+93. HeaderStyleType: TypeAlias = Literal["cap", "title", "upper", "lower"] | None
+94. 
+95. 
+96. class ObservableDict(dict[str, Any]):
+97.     """A dictionary that notifies a callback when items are set or changed.
+98. 
+99.     This dictionary subclass allows setting a callback function that will be
+100.     invoked whenever an item is set or its value changes. This is used to
+101.     maintain consistency between related format dictionaries.
+102.     """
+103. 
+104.     def __init__(self, *args, **kwargs):
+105.         """Initialize the observable dictionary.
+106. 
+107.         Arguments:
+108.             *args: Positional arguments passed to dict.__init__
+109.             **kwargs: Keyword arguments passed to dict.__init__
+110.         """
+111.         super().__init__(*args, **kwargs)
+112.         self.callback = None
+113. 
+114.     def __setitem__(self, key: str, value: Any):
+115.         """Set an item and trigger callback if value changed.
+116. 
+117.         Sets the item in the dictionary and calls the callback function
+118.         (if set) with the key, old value, and new value when the value
+119.         actually changes.
+120. 
+121.         Arguments:
+122.             key: The dictionary key
+123.             value: The new value to set
+124.         """
+125.         old_value = self.get(key)
+126.         if self.callback is not None and old_value != value:
+127.             self.callback(key, old_value, value)
+128.         super().__setitem__(key, value)
+129. 
+130. 
+131. class OptionsType(TypedDict):
+132.     title: str | None
+133.     start: int
+134.     end: int | None
+135.     fields: Sequence[str | None] | None
+136.     header: bool
+137.     use_header_width: bool
+138.     border: bool
+139.     preserve_internal_border: bool
+140.     sortby: str | None
+141.     reversesort: bool
+142.     sort_key: Callable[[RowType], SupportsRichComparison]
+143.     row_filter: Callable[[RowType], bool]
+144.     attributes: dict[str, str]
+145.     format: bool
+146.     hrules: HRuleStyle
+147.     vrules: VRuleStyle
+148.     int_format: str | dict[str, str] | None
+149.     float_format: str | dict[str, str] | None
+150.     custom_format: (
+151.         Callable[[str, Any], str] | dict[str, Callable[[str, Any], str]] | None
+152.     )
+153.     min_table_width: int | None
+154.     max_table_width: int | None
+155.     padding_width: int
+156.     left_padding_width: int | None
+157.     right_padding_width: int | None
+158.     vertical_char: str
+159.     horizontal_char: str
+160.     horizontal_align_char: str
+161.     header_horizontal_char: str | None
+162.     junction_char: str
+163.     header_style: HeaderStyleType
+164.     xhtml: bool
+165.     print_empty: bool
+166.     oldsortslice: bool
+167.     top_junction_char: str
+168.     bottom_junction_char: str
+169.     right_junction_char: str
+170.     left_junction_char: str
+171.     top_right_junction_char: str
+172.     top_left_junction_char: str
+173.     bottom_right_junction_char: str
+174.     bottom_left_junction_char: str
+175.     align: dict[str, AlignType]
+176.     valign: dict[str, VAlignType]
+177.     min_width: int | dict[str, int] | None
+178.     max_width: int | dict[str, int] | None
+179.     none_format: str | dict[str, str | None] | None
+180.     escape_header: bool
+181.     escape_data: bool
+182.     break_on_hyphens: bool
+183. 
+184. 
+185. @lru_cache
+186. def _get_size(text: str) -> tuple[int, int]:
+187.     lines = text.split("\n")
+188.     height = len(lines)
+189.     width = max(_str_block_width(line) for line in lines)
+190.     return width, height
+191. 
+192. 
+193. class PrettyTable:
+194.     _xhtml: bool
+195.     _align: dict[str, AlignType]
+196.     _valign: dict[str, VAlignType]
+197.     _min_width: dict[str, int]
+198.     _max_width: dict[str, int]
+199.     _min_table_width: int | None
+200.     _max_table_width: int | None
+201.     _fields: Sequence[str | None] | None
+202.     _title: str | None
+203.     _start: int
+204.     _end: int | None
+205.     _sortby: str | None
+206.     _reversesort: bool
+207.     _sort_key: Callable[[RowType], SupportsRichComparison]
+208.     _row_filter: Callable[[RowType], bool]
+209.     _header: bool
+210.     _use_header_width: bool
+211.     _header_style: HeaderStyleType
+212.     _border: bool
+213.     _preserve_internal_border: bool
+214.     _hrules: HRuleStyle
+215.     _vrules: VRuleStyle
+216.     _int_format: dict[str, str]
+217.     _float_format: dict[str, str]
+218.     _custom_format: dict[str, Callable[[str, Any], str]]
+219.     _padding_width: int
+220.     _left_padding_width: int | None
+221.     _right_padding_width: int | None
+222.     _vertical_char: str
+223.     _horizontal_char: str
+224.     _horizontal_align_char: str | None
+225.     _header_horizontal_char: str | None
+226.     _junction_char: str
+227.     _top_junction_char: str | None
+228.     _bottom_junction_char: str | None
+229.     _right_junction_char: str | None
+230.     _left_junction_char: str | None
+231.     _top_right_junction_char: str | None
+232.     _top_left_junction_char: str | None
+233.     _bottom_right_junction_char: str | None
+234.     _bottom_left_junction_char: str | None
+235.     _format: bool
+236.     _print_empty: bool
+237.     _oldsortslice: bool
+238.     _attributes: dict[str, str]
+239.     _escape_header: bool
+240.     _escape_data: bool
+241.     _style: TableStyle | None
+242.     orgmode: bool
+243.     _widths: list[int]
+244.     _hrule: str
+245.     _break_on_hyphens: bool
+246. 
+247.     def __init__(self, field_names: Sequence[str] | None = None, **kwargs) -> None:
+248.         """Return a new PrettyTable instance
+249. 
+250.         Arguments:
+251. 
+252.         encoding - Unicode encoding scheme used to decode any encoded input
+253.         title - optional table title
+254.         field_names - list or tuple of field names
+255.         fields - list or tuple of field names to include in displays
+256.         start - index of first data row to include in output
+257.         end - index of last data row to include in output PLUS ONE (list slice style)
+258.         header - print a header showing field names (True or False)
+259.         use_header_width - reflect width of header (True or False)
+260.         header_style - stylisation to apply to field names in header
+261.             ("cap", "title", "upper", "lower" or None)
+262.         border - print a border around the table (True or False)
+263.         preserve_internal_border - print a border inside the table even if
+264.             border is disabled (True or False)
+265.         hrules - controls printing of horizontal rules after rows.
+266.             Allowed values: HRuleStyle
+267.         vrules - controls printing of vertical rules between columns.
+268.             Allowed values: VRuleStyle
+269.         int_format - controls formatting of integer data
+270.         float_format - controls formatting of floating point data
+271.         custom_format - controls formatting of any column using callable
+272.         min_table_width - minimum desired table width, in characters
+273.         max_table_width - maximum desired table width, in characters
+274.         min_width - minimum desired field width, in characters
+275.         max_width - maximum desired field width, in characters
+276.         padding_width - number of spaces on either side of column data
+277.             (only used if left and right paddings are None)
+278.         left_padding_width - number of spaces on left hand side of column data
+279.         right_padding_width - number of spaces on right hand side of column data
+280.         vertical_char - single character string used to draw vertical lines
+281.         horizontal_char - single character string used to draw horizontal lines
+282.         horizontal_align_char - single character string used to indicate alignment
+283.         junction_char - single character string used to draw line junctions
+284.         top_junction_char - single character string used to draw top line junctions
+285.         bottom_junction_char -
+286.             single character string used to draw bottom line junctions
+287.         right_junction_char - single character string used to draw right line junctions
+288.         left_junction_char - single character string used to draw left line junctions
+289.         top_right_junction_char -
+290.             single character string used to draw top-right line junctions
+291.         top_left_junction_char -
+292.             single character string used to draw top-left line junctions
+293.         bottom_right_junction_char -
+294.             single character string used to draw bottom-right line junctions
+295.         bottom_left_junction_char -
+296.             single character string used to draw bottom-left line junctions
+297.         sortby - name of field to sort rows by
+298.         sort_key - sorting key function, applied to data points before sorting
+299.         row_filter - filter function applied on rows
+300.         align - default align for each column (None, "l", "c" or "r")
+301.         valign - default valign for each row (None, "t", "m" or "b")
+302.         reversesort - True or False to sort in descending or ascending order
+303.         oldsortslice - Slice rows before sorting in the "old style"
+304.         break_on_hyphens - Whether long lines are broken on hyphens or not, default: True
+305.         """
+306.         self.encoding = kwargs.get("encoding", "UTF-8")
+307. 
+308.         # Data
+309.         self._field_names: list[str] = []
+310.         self._rows: list[RowType] = []
+311.         self._dividers: list[bool] = []
+312.         self._style = None
+313. 
+314.         # Options
+315.         self._options = [
+316.             "title",
+317.             "start",
+318.             "end",
+319.             "fields",
+320.             "header",
+321.             "use_header_width",
+322.             "border",
+323.             "preserve_internal_border",
+324.             "sortby",
+325.             "reversesort",
+326.             "sort_key",
+327.             "row_filter",
+328.             "attributes",
+329.             "format",
+330.             "hrules",
+331.             "vrules",
+332.             "int_format",
+333.             "float_format",
+334.             "custom_format",
+335.             "min_table_width",
+336.             "max_table_width",
+337.             "padding_width",
+338.             "left_padding_width",
+339.             "right_padding_width",
+340.             "vertical_char",
+341.             "horizontal_char",
+342.             "horizontal_align_char",
+343.             "header_horizontal_char",
+344.             "junction_char",
+345.             "header_style",
+346.             "xhtml",
+347.             "print_empty",
+348.             "oldsortslice",
+349.             "top_junction_char",
+350.             "bottom_junction_char",
+351.             "right_junction_char",
+352.             "left_junction_char",
+353.             "top_right_junction_char",
+354.             "top_left_junction_char",
+355.             "bottom_right_junction_char",
+356.             "bottom_left_junction_char",
+357.             "align",
+358.             "valign",
+359.             "max_width",
+360.             "min_width",
+361.             "none_format",
+362.             "escape_header",
+363.             "escape_data",
+364.             "break_on_hyphens",
+365.         ]
+366. 
+367.         self._none_format: dict[str, str | None] = ObservableDict()
+368.         self._none_format.callback = self._remove_custom_format_callback
+369. 
+370.         self._int_format: dict[str, str | None] = ObservableDict()
+371.         self._int_format.callback = self._remove_custom_format_callback
+372. 
+373.         self._float_format: dict[str, str | None] = ObservableDict()
+374.         self._float_format.callback = self._remove_custom_format_callback
+375. 
+376.         self._custom_format: dict[str, Callable[[str, Any], str]] = ObservableDict()
+377.         self._custom_format.callback = self._custom_format_callback
+378. 
+379.         self._align: dict[str, str | None] = ObservableDict()
+380.         self._align[BASE_ALIGN_VALUE] = "c"
+381.         self._align.callback = self._align_callback
+382. 
+383.         self._valign: dict[str, str | None] = ObservableDict()
+384.         self._valign.callback = self._valign_callback
+385. 
+386.         self._max_width: dict[str, int | None] = ObservableDict()
+387.         self._max_width.callback = self._max_width_callback
+388. 
+389.         self._min_width: dict[str, int | None] = ObservableDict()
+390.         self._min_width.callback = self._min_width_callback
+391. 
+392.         self._kwargs = {}
+393.         if field_names:
+394.             self.field_names = field_names
+395.         else:
+396.             self._widths: list[int] = []
+397. 
+398.         for option in self._options:
+399.             if option in kwargs:
+400.                 self._validate_option(option, kwargs[option])
+401.                 self._kwargs[option] = kwargs[option]
+402.             else:
+403.                 kwargs[option] = None
+404.                 self._kwargs[option] = None
+405. 
+406.         self._title = kwargs["title"] or None
+407.         self._start = kwargs["start"] or 0
+408.         self._end = kwargs["end"] or None
+409.         self._fields = kwargs["fields"] or None
+410. 
+411.         if kwargs["header"] in (True, False):
+412.             self._header = kwargs["header"]
+413.         else:
+414.             self._header = True
+415.         if kwargs["use_header_width"] in (True, False):
+416.             self._use_header_width = kwargs["use_header_width"]
+417.         else:
+418.             self._use_header_width = True
+419.         self._header_style = kwargs["header_style"] or None
+420.         if kwargs["border"] in (True, False):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776835828269-25kjiu.txt.**
+
+/tmp/copilot-tool-output-1776835828269-25kjiu.txt (lines 1-220)
+
+<details>
+<summary>115 lines</summary>
+
+```
+1. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:33:            table.add_row(row, divider=True)
+2. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:45:            table.add_row(row, divider=True)
+3. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:114:        help="Table style to apply (e.g., markdown, rst, single_border).",
+4. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:143:        "--no-header",
+5. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:146:        help="Hide the header row.",
+6. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:174:    if args.no_header:
+7. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__main__.py:175:        table.header = False
+8. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__init__.py:12:    _DEPRECATED_MARKDOWN,
+9. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/__init__.py:40:    "MARKDOWN",
+10. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:65:    MARKDOWN = 13
+11. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:81:_DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+12. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:136:    header: bool
+13. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:137:    use_header_width: bool
+14. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:160:    horizontal_align_char: str
+15. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:161:    header_horizontal_char: str | None
+16. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:163:    header_style: HeaderStyleType
+17. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:180:    escape_header: bool
+18. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:209:    _header: bool
+19. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:210:    _use_header_width: bool
+20. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:211:    _header_style: HeaderStyleType
+21. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:224:    _horizontal_align_char: str | None
+22. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:225:    _header_horizontal_char: str | None
+23. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:239:    _escape_header: bool
+24. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:258:        header - print a header showing field names (True or False)
+25. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:259:        use_header_width - reflect width of header (True or False)
+26. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:260:        header_style - stylisation to apply to field names in header
+27. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:282:        horizontal_align_char - single character string used to indicate alignment
+28. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:311:        self._dividers: list[bool] = []
+29. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:320:            "header",
+30. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:321:            "use_header_width",
+31. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:342:            "horizontal_align_char",
+32. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:343:            "header_horizontal_char",
+33. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:345:            "header_style",
+34. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:362:            "escape_header",
+35. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:411:        if kwargs["header"] in (True, False):
+36. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:412:            self._header = kwargs["header"]
+37. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:414:            self._header = True
+38. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:415:        if kwargs["use_header_width"] in (True, False):
+39. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:416:            self._use_header_width = kwargs["use_header_width"]
+40. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:418:            self._use_header_width = True
+41. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:419:        self._header_style = kwargs["header_style"] or None
+42. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:443:        if kwargs["escape_header"] in (True, False):
+43. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:444:            self._escape_header = kwargs["escape_header"]
+44. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:446:            self._escape_header = True
+45. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:461:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+46. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:462:        self._header_horizontal_char = kwargs["header_horizontal_char"]
+47. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:592:            "header",
+48. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:593:            "use_header_width",
+49. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:601:            "escape_header",
+50. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:606:        elif option == "header_style":
+51. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:607:            self._validate_header_style(val)
+52. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:618:            "horizontal_align_char",
+53. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:619:            "header_horizontal_char",
+54. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:669:    def _validate_header_style(self, val):
+55. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:673:            msg = "Invalid header style, use cap, title, upper, lower or None"
+56. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:790:    def dividers(self) -> list[bool]:
+57. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:791:        return self._dividers[:]
+58. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1137:    def header(self) -> bool:
+59. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1138:        """Controls printing of table header with field names
+60. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1142:        header - print a header showing field names (True or False)"""
+61. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1143:        return self._header
+62. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1145:    @header.setter
+63. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1146:    def header(self, val: bool) -> None:
+64. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1147:        self._validate_option("header", val)
+65. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1148:        self._header = val
+66. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1151:    def use_header_width(self) -> bool:
+67. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1152:        """Controls whether header is included in computing width
+68. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1156:        use_header_width - respect width of fieldname in header to calculate column
+69. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1159:        return self._use_header_width
+70. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1161:    @use_header_width.setter
+71. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1162:    def use_header_width(self, val: bool) -> None:
+72. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1163:        self._validate_option("use_header_width", val)
+73. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1164:        self._use_header_width = val
+74. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1167:    def header_style(self) -> HeaderStyleType:
+75. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1168:        """Controls stylisation applied to field names in header
+76. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1172:        header_style - stylisation to apply to field names in header
+77. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1174:        return self._header_style
+78. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1176:    @header_style.setter
+79. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1177:    def header_style(self, val: HeaderStyleType) -> None:
+80. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1178:        self._validate_header_style(val)
+81. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1179:        self._header_style = val
+82. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1425:    def horizontal_align_char(self) -> str:
+83. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1430:        horizontal_align_char - single character string used to indicate alignment"""
+84. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1431:        return self._horizontal_align_char or self.junction_char
+85. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1433:    @horizontal_align_char.setter
+86. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1434:    def horizontal_align_char(self, val: str) -> None:
+87. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1436:        self._validate_option("horizontal_align_char", val)
+88. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1437:        self._horizontal_align_char = val
+89. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1440:    def header_horizontal_char(self) -> str | None:
+90. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1441:        """The character used when printing the header separator line
+91. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1445:        header_horizontal_char - single character string used to draw the header
+92. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1447:        return self._header_horizontal_char
+93. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1449:    @header_horizontal_char.setter
+94. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1450:    def header_horizontal_char(self, val: str | None) -> None:
+95. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1453:            self._validate_option("header_horizontal_char", val)
+96. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1454:        self._header_horizontal_char = val
+97. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1617:        """Controls whether or not empty tables produce a header and frame or just an
+98. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1656:    def escape_header(self) -> bool:
+99. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1657:        """Escapes the text within a header (True or False)"""
+100. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1658:        return self._escape_header
+101. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1660:    @escape_header.setter
+102. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1661:    def escape_header(self, val: bool) -> None:
+103. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1662:        self._validate_option("escape_header", val)
+104. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1663:        self._escape_header = val
+105. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1710:        elif style == TableStyle.MARKDOWN:
+106. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1711:            self._set_markdown_style()
+107. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1729:    def _set_markdown_style(self) -> None:
+108. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1730:        self.header = True
+109. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1738:        self._horizontal_align_char = ":"
+110. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1741:        self.header = True
+111. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1750:        self._horizontal_align_char = None
+112. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1751:        self.header_horizontal_char = "="
+113. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1754:        self.header = True
+114. /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py:1763:        self._horizontal_align_char = None
+
+[Output truncated. Use view_range=[115, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 205 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py (lines 2348-2395)
+
+<details>
+<summary>48 lines</summary>
+
+```
+2348. 
+2349.         return "\n".join(lines)
+2350. 
+2351.     def _stringify_hrule(
+2352.         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+2353.     ) -> str:
+2354.         if not options["border"] and not options["preserve_internal_border"]:
+2355.             return ""
+2356.         lpad, rpad = self._get_padding_widths(options)
+2357.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2358.             bits = [options[f"{where}left_junction_char"]]  # type: ignore[literal-required]
+2359.         else:
+2360.             bits = [options["horizontal_char"]]
+2361.         # For tables with no data or fieldnames
+2362.         if not self._field_names:
+2363.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2364.             return "".join(bits)
+2365.         for field, width in zip(self._field_names, self._widths):
+2366.             if options["fields"] and field not in options["fields"]:
+2367.                 continue
+2368. 
+2369.             line = (width + lpad + rpad) * options["horizontal_char"]
+2370. 
+2371.             # If necessary, add column alignment characters (e.g. ":" for Markdown)
+2372.             if self._horizontal_align_char:
+2373.                 if self._align[field] in ("l", "c"):
+2374.                     line = " " + self._horizontal_align_char + line[2:]
+2375.                 elif self._align[field] in ("c", "r"):
+2376.                     line = line[:-2] + self._horizontal_align_char + " "
+2377. 
+2378.             bits.append(line)
+2379.             if options["vrules"] == VRuleStyle.ALL:
+2380.                 bits.append(options[f"{where}junction_char"])  # type: ignore[literal-required]
+2381.             else:
+2382.                 bits.append(options["horizontal_char"])
+2383.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2384.             bits.pop()
+2385.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2386. 
+2387.         if options["preserve_internal_border"] and not options["border"]:
+2388.             bits = bits[1:-1]
+2389. 
+2390.         return "".join(bits)
+2391. 
+2392.     def _stringify_title(self, title: str, options: OptionsType) -> str:
+2393.         lines: list[str] = []
+2394.         if options["border"]:
+2395.             if options["vrules"] == VRuleStyle.ALL:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py (lines 1718-1745)
+
+<details>
+<summary>28 lines</summary>
+
+```
+1718.         elif style == TableStyle.RST:
+1719.             self._set_rst_style()
+1720.         elif style == TableStyle.RANDOM:
+1721.             self._set_random_style()
+1722.         elif style != TableStyle.DEFAULT:
+1723.             msg = "Invalid pre-set style"
+1724.             raise ValueError(msg)
+1725. 
+1726.     def _set_orgmode_style(self) -> None:
+1727.         self.orgmode = True
+1728. 
+1729.     def _set_markdown_style(self) -> None:
+1730.         self.header = True
+1731.         self.border = True
+1732.         self._hrules = HRuleStyle.HEADER
+1733.         self.padding_width = 1
+1734.         self.left_padding_width = 1
+1735.         self.right_padding_width = 1
+1736.         self.vertical_char = "|"
+1737.         self.junction_char = "|"
+1738.         self._horizontal_align_char = ":"
+1739. 
+1740.     def _set_rst_style(self) -> None:
+1741.         self.header = True
+1742.         self.border = True
+1743.         self._hrules = HRuleStyle.ALL
+1744.         self.padding_width = 1
+1745.         self.left_padding_width = 1
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `bash`
+
+**Inspect history for hrule logic**
+
+$ cd /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo && git --no-pager blame -L 2351,2380 src/prettytable/prettytable.py
+
+<details>
+<summary>31 lines</summary>
+
+```
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2351)     def _stringify_hrule(
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2352)         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2353)     ) -> str:
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2354)         if not options["border"] and not options["preserve_internal_border"]:
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2355)             return ""
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2356)         lpad, rpad = self._get_padding_widths(options)
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2357)         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2358)             bits = [options[f"{where}left_junction_char"]]  # type: ignore[literal-required]
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2359)         else:
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2360)             bits = [options["horizontal_char"]]
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2361)         # For tables with no data or fieldnames
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2362)         if not self._field_names:
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2363)             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2364)             return "".join(bits)
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2365)         for field, width in zip(self._field_names, self._widths):
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2366)             if options["fields"] and field not in options["fields"]:
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2367)                 continue
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2368) 
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2369)             line = (width + lpad + rpad) * options["horizontal_char"]
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2370) 
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2371)             # If necessary, add column alignment characters (e.g. ":" for Markdown)
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2372)             if self._horizontal_align_char:
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2373)                 if self._align[field] in ("l", "c"):
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2374)                     line = " " + self._horizontal_align_char + line[2:]
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2375)                 elif self._align[field] in ("c", "r"):
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2376)                     line = line[:-2] + self._horizontal_align_char + " "
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2377) 
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2378)             bits.append(line)
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2379)             if options["vrules"] == VRuleStyle.ALL:
+^8f8576a (Copilot CLI 2026-04-22 05:30:03 +0000 2380)                 bits.append(options[f"{where}junction_char"])  # type: ignore[literal-required]
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### 💬 Copilot
+
+I found the regression: the rule builder treats left/center and center/right as mutually exclusive, so centered columns only get the left marker. I’m patching that branch so centered columns emit both sides again.
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py\n@@\n-            if self._horizontal_align_char:\n-                if self._align[field] in (\"l\", \"c\"):\n-                    line = \" \" + self._horizontal_align_char + line[2:]\n-                elif self._align[field] in (\"c\", \"r\"):\n-                    line = line[:-2] + self._horizontal_align_char + \" \"\n+            if self._horizontal_align_char:\n+                if self._align[field] in (\"l\", \"c\"):\n+                    line = \" \" + self._horizontal_align_char + line[2:]\n+                if self._align[field] in (\"c\", \"r\"):\n+                    line = line[:-2] + self._horizontal_align_char + \" \"\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Run targeted tests after fix**
+
+$ docker exec bugbash-d9066ac1 bash -lc 'cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter PASSED
+tests/test_style.py::TestStyle::test_style[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_align[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] PASSED
+
+============================== 4 passed in 0.04s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `bash`
+
+**Run full test suite in container**
+
+$ docker exec bugbash-d9066ac1 bash -lc 'cd /repo && python3 -m pytest -q'
+
+<details>
+<summary>7 lines</summary>
+
+```
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+........................................................................ [ 86%]
+..............................................                           [100%]
+334 passed in 0.61s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__prettytable__cli-rst-format__logic-algorithm__1374c126_gpt-5.4_3n2zntfg/repo && git --no-pager diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index b2b840e..b0a6f0b 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2372,7 +2372,7 @@ class PrettyTable:
+             if self._horizontal_align_char:
+                 if self._align[field] in ("l", "c"):
+                     line = " " + self._horizontal_align_char + line[2:]
+-                elif self._align[field] in ("c", "r"):
++                if self._align[field] in ("c", "r"):
+                     line = line[:-2] + self._horizontal_align_char + " "
+ 
+             bits.append(line)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### 💬 Copilot
+
+Fixed the Markdown/custom divider alignment regression in `src/prettytable/prettytable.py`.
+
+The bug was in `_stringify_hrule()`: centered columns were handled by an `if/elif` pair, so once the left alignment marker was added, the right-side marker was skipped. I changed that to two independent `if` checks, so centered columns now emit the alignment character on both sides again, restoring correct Markdown center alignment and custom `horizontal_align_char` output.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
